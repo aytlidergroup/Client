@@ -33,7 +33,7 @@ input,select,textarea{
   border-radius:13px;
   padding:11px 13px;
   font-family:inherit;
-  font-size:16px; /* جلوگیری از زوم خودکار در آیفون */
+  font-size:16px;
   line-height:1.4;
   outline:none;
   -webkit-appearance:none;
@@ -47,7 +47,6 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 2px var(--ac)}
 .btn.s{background:var(--fld);color:var(--ac);box-shadow:none;padding:10px 14px;margin:4px 0;width:auto;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:4px}
 .btn.g{color:var(--ok)}.btn.r{color:var(--rd)}.btn:disabled{opacity:.5}.btn:active,.tabs button:active{transform:scale(.97)}
 
-/* نوار تب‌های پایین موبایل */
 .tabs{
   position:fixed;
   bottom:calc(12px + env(safe-area-inset-bottom));
@@ -68,40 +67,36 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 2px var(--ac)}
 .tabs button{border:0;background:none;color:var(--tx2);font:inherit;font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px;cursor:pointer;transition:.2s;white-space:nowrap}
 .tabs button.on{background:var(--ac);color:#fff}
 
-/* لیست بازشونده مشتریان */
 .pick{position:relative;width:100%}
 .dd{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:15;max-height:240px;overflow-y:auto;background:var(--sol);border:.5px solid var(--ln);border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.25)}
-.dd div{padding:12px 14px;border-bottom:.5px solid var(--ln);cursor:pointer;word-break:break-word}.dd div:last-child{border:0}.dd div:hover{background:var(--fld)}.dd .add{color:var(--ac);font-weight:700}
+.dd div{padding:12px 14px;border-bottom:.5px solid var(--ln);cursor:pointer;word-break:break-word}.dd div:last-child{border:0}.dd div:hover,.dd div:active{background:var(--fld)}.dd .add{color:var(--ac);font-weight:700}
 .hint{font-size:12px;color:var(--tx2);margin-top:6px}
 
 .chip{display:inline-block;background:rgba(10,132,255,.14);color:var(--ac);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;white-space:nowrap}
-.chip.n{background:rgba(255,159,10,.16);color:var(--wn)}.chip.ok{background:rgba(48,209,88,.16);color:var(--ok)}.chip.x{background:var(--fld);color:var(--tx2)}
 .empty{color:var(--tx2);text-align:center;padding:26px 10px;font-size:15px}
 
 .toast{position:fixed;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translate(-50%,-160%);transition:.35s;background:var(--sol);border:.5px solid var(--ln);padding:11px 20px;border-radius:999px;font-weight:700;font-size:14px;z-index:50;box-shadow:0 8px 30px rgba(0,0,0,.25);max-width:90vw;text-align:center}.toast.show{transform:translate(-50%,0)}
 
-/* کارت هر محصول */
 .item{background:var(--fld);border-radius:16px;padding:12px;margin:10px 0;position:relative;width:100%}
-.item .pr{background:var(--sol);margin-bottom:8px;padding-right:38px} /* جا برای دکمه حذف */
+.item .pr{background:var(--sol);margin-bottom:8px;padding-right:38px}
 .item input{background:var(--sol)}
 .item .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
 .item .g input{margin:0;font-size:15px;padding:11px 10px}
 .item .x{position:absolute;right:8px;top:8px;width:30px;height:30px;display:flex;align-items:center;justify-content:center;border:0;background:rgba(255,69,58,.12);border-radius:50%;color:var(--rd);font-size:20px;line-height:1;cursor:pointer}
 
-/* لیست قرارهای ملاقات */
-.ap{padding:14px 0;border-bottom:.5px solid var(--ln)}.ap:last-child{border:0}
+.ap{padding:14px 4px;border-bottom:.5px solid var(--ln);cursor:pointer;border-radius:12px;transition:background .15s}.ap:last-child{border:0}.ap:active{background:var(--fld)}
 .ap-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px}
 .ap b{font-size:16px;word-break:break-word}
 .ap small{color:var(--tx2);display:block;margin-bottom:8px;line-height:1.4}
 
-/* گوشی‌های خیلی کوچک */
+.staff-bar{border:1px solid rgba(10,132,255,.35)}
+
 @media(max-width:360px){
   h1{font-size:25px}
   .item .g{grid-template-columns:1fr}
   .tabs button{padding:9px 12px;font-size:13px}
 }
 
-/* حالت دسکتاپ و تبلت بزرگ */
 @media(min-width:900px){
   body{padding:84px 0 40px}
   .wrap{max-width:1040px;padding:0 28px}
@@ -122,13 +117,30 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 2px var(--ac)}
 <body>
 <div class="toast" id="toast"></div>
 <div class="wrap">
- <h1>Raport vizită</h1>
- <p class="sub" id="sub">Raport de întâlnire cu clientul</p>
+ <h1>Soluționare clienți</h1>
+ <p class="sub" id="sub">Selectați numele dvs. pentru a vedea programările</p>
 
- <section id="p1">
+ <div class="card staff-bar">
+  <div class="row">
+   <label>1. Numele dvs. (cine face vizita)</label>
+   <div class="pick">
+    <input id="staff" placeholder="Alegeți sau scrieți numele dvs..." autocomplete="off">
+    <div class="dd" id="ddStaff" hidden></div>
+   </div>
+  </div>
+ </div>
+
+ <section id="p2">
+  <div class="sec-title">2. Programările mele (apăsați pe o programare)</div>
+  <div class="card" id="appts">
+   <div class="empty">Selectați mai întâi numele dvs. mai sus</div>
+  </div>
+  <button type="button" class="btn s" onclick="loadAppts()">↻ Actualizează lista</button>
+ </section>
+
+ <section id="p1" hidden>
   <div class="card">
    <div class="row"><label>Data întâlnirii</label><input type="date" id="date"></div>
-   <div class="row"><label>Numele dvs. (cine a făcut vizita)</label><input id="staff" placeholder="Scrieți numele dvs." autocomplete="name"></div>
    <div class="row"><label>Client (firmă)</label>
     <div class="pick"><input id="client" placeholder="Caută firma..." autocomplete="off"><div class="dd" id="dd" hidden></div></div>
     <div class="hint" id="cnt">Se încarcă clienții…</div></div>
@@ -150,21 +162,16 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 2px var(--ac)}
 
   <button type="button" class="btn" id="save" onclick="save()">Salvează raportul</button>
  </section>
-
- <section id="p2" hidden>
-  <div class="card" id="appts"></div>
-  <button type="button" class="btn s" onclick="loadAppts()">↻ Actualizează</button>
- </section>
 </div>
 
 <nav class="tabs">
- <button type="button" class="on" id="t1" onclick="tab(1)">Raport</button>
- <button type="button" id="t2" onclick="tab(2)">Programările mele</button>
+ <button type="button" class="on" id="t2" onclick="tab(2)">Programările mele</button>
+ <button type="button" id="t1" onclick="tab(1)">Raport nou</button>
 </nav>
 
 <script>
-const API = 'https://script.google.com/macros/s/AKfycbwt0H9XDINdDOz1g5uhBagwIBYkci_4RT4OOuvVtPM3fWzSEtSHFBQ0faxVgSSHlXPLvw/exec';   // <<< puneți aici adresa Web App (se termină cu /exec)
-let clients = [], PASS = '';
+const API = 'https://script.google.com/macros/s/AKfycbwt0H9XDINdDOz1g5uhBagwIBYkci_4RT4OOuvVtPM3fWzSEtSHFBQ0faxVgSSHlXPLvw/exec';
+let clients = [], staffList = [], PASS = '';
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -180,9 +187,64 @@ function toast(m) {
   setTimeout(() => t.classList.remove('show'), 3200);
 }
 
+function fmtDateShort(val) {
+  if (!val) return '';
+  const s = String(val).trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) {
+    const [y, m, d] = s.split('-').map(Number);
+    return new Date(y, m - 1, d).toDateString();
+  }
+  const d = new Date(s);
+  return isNaN(d) ? s : d.toDateString();
+}
+
+function toIsoDate(val) {
+  if (!val) return new Date().toISOString().slice(0, 10);
+  const s = String(val).trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+  const d = new Date(s);
+  if (isNaN(d)) return new Date().toISOString().slice(0, 10);
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
 const inList = v => clients.find(c => c.toLowerCase() === v.trim().toLowerCase());
 
-// ---- câmp de căutare client (dropdown) ----
+// ---- انتخابگر پرسنل ----
+function staffPicker() {
+  const inp = $('staff'), dd = $('ddStaff');
+  function show() {
+    const raw = inp.value.trim(), v = raw.toLowerCase();
+    const m = staffList.filter(c => c.toLowerCase().includes(v));
+    dd._m = m;
+    let html = m.map((c, i) => '<div data-i="' + i + '">' + esc(c) + '</div>').join('');
+    if (raw && !staffList.some(x => x.toLowerCase() === v)) {
+      html += '<div class="add" data-use="1">✓ Continuă cu «' + esc(raw) + '»</div>';
+    }
+    dd.innerHTML = html || '<div style="color:var(--tx2)">Scrieți numele dvs.</div>';
+    dd.hidden = false;
+  }
+  inp.addEventListener('input', show);
+  inp.addEventListener('focus', show);
+  dd.addEventListener('click', e => {
+    const t = e.target.closest('div');
+    if (!t) return;
+    if (t.dataset.i !== undefined) {
+      inp.value = dd._m[+t.dataset.i];
+    }
+    dd.hidden = true;
+    const val = inp.value.trim();
+    if (val) {
+      try { localStorage.setItem('staff', val); } catch (err) {}
+      loadAppts();
+      tab(2);
+    }
+  });
+}
+
+// ---- انتخابگر مشتری ----
 function picker(inputId, ddId, allowAdd) {
   const inp = $(inputId), dd = $(ddId);
   function show() {
@@ -208,17 +270,24 @@ function picker(inputId, ddId, allowAdd) {
       } catch (err) {
         toast('Eroare: ' + err.message);
       }
-    } else if (t.dataset.i) {
+    } else if (t.dataset.i !== undefined) {
       inp.value = dd._m[+t.dataset.i];
     }
     dd.hidden = true;
   });
-  document.addEventListener('click', e => { if (!e.target.closest('.pick')) dd.hidden = true; });
 }
+
+document.addEventListener('click', e => {
+  if (!e.target.closest('.pick')) {
+    $('dd').hidden = true;
+    $('ddStaff').hidden = true;
+  }
+});
 
 async function loadInit() {
   const i = await api('init');
-  clients = i.clients.sort((a, b) => a.localeCompare(b));
+  clients = (i.clients || []).sort((a, b) => a.localeCompare(b));
+  staffList = (i.staff || []).sort((a, b) => a.localeCompare(b));
   return i;
 }
 
@@ -228,7 +297,7 @@ function tab(n) {
   $('p2').hidden = n != 2;
   $('t1').classList.toggle('on', n == 1);
   $('t2').classList.toggle('on', n == 2);
-  if (n == 2) loadAppts();
+  if (n == 2 && $('staff').value.trim()) loadAppts();
 }
 
 function addItem() {
@@ -274,12 +343,13 @@ async function save() {
   $('save').disabled = true;
   try {
     await api('addVisit', { data: d });
-    toast('✓ Salvat');
+    toast('✓ Raport salvat');
     ['client', 'address', 'notes', 'conclusion', 'tasks'].forEach(k => $(k).value = '');
     $('items').innerHTML = '';
     addItem();
     apptId = '';
-    $('sub').textContent = 'Raport de întâlnire cu clientul';
+    $('sub').textContent = 'Raport salvat cu succes';
+    tab(2);
   } catch (e) {
     toast('Eroare: ' + e.message);
   }
@@ -288,17 +358,21 @@ async function save() {
 
 async function loadAppts() {
   const s = $('staff').value.trim(), box = $('appts');
-  if (!s) { box.innerHTML = '<div class="empty">Scrieți mai întâi numele dvs.</div>'; return; }
-  box.innerHTML = '<div class="empty">Se încarcă…</div>';
+  if (!s) {
+    box.innerHTML = '<div class="empty">Selectați mai întâi numele dvs. mai sus</div>';
+    return;
+  }
+  box.innerHTML = '<div class="empty">Se încarcă programările pentru ' + esc(s) + '…</div>';
   try {
-    const r = await api('myAppts', { staff: s }), l = r.appts.sort((a, b) => a.date.localeCompare(b.date));
+    const r = await api('myAppts', { staff: s });
+    const l = (r.appts || []).sort((a, b) => toIsoDate(a.date).localeCompare(toIsoDate(b.date)));
     window._ap = l;
     box.innerHTML = l.length
       ? l.map((a, i) =>
-          '<div class="ap">' +
-            '<div class="ap-head"><b>' + esc(a.client) + '</b> <span class="chip">' + esc(a.date) + '</span></div>' +
+          '<div class="ap" onclick="start(' + i + ')">' +
+            '<div class="ap-head"><b>' + esc(a.client) + '</b> <span class="chip">' + esc(fmtDateShort(a.date)) + '</span></div>' +
             (a.note ? '<small>' + esc(a.note) + '</small>' : '') +
-            '<button type="button" class="btn s" onclick="start(' + i + ')">Începe raportul</button>' +
+            '<button type="button" class="btn s" onclick="event.stopPropagation();start(' + i + ')">▶ Începe raportul</button>' +
           '</div>'
         ).join('')
       : '<div class="empty">Nu aveți programări deschise 🎉</div>';
@@ -311,17 +385,32 @@ function start(i) {
   const a = window._ap[i];
   apptId = a.id;
   $('client').value = a.client;
-  $('date').value = a.date;
+  $('date').value = toIsoDate(a.date);
   $('sub').textContent = 'Raport programare: ' + a.client;
   tab(1);
+  toast('Programare încărcată: ' + a.client);
 }
 
 (async () => {
   $('date').value = new Date().toISOString().slice(0, 10);
   addItem();
-  try { $('staff').value = localStorage.getItem('staff') || ''; } catch (e) {}
-  $('staff').addEventListener('input', () => { try { localStorage.setItem('staff', $('staff').value); } catch (e) {} });
+
+  staffPicker();
   picker('client', 'dd', true);
+
+  let savedStaff = '';
+  try { savedStaff = localStorage.getItem('staff') || ''; } catch (e) {}
+  if (savedStaff) {
+    $('staff').value = savedStaff;
+    loadAppts();
+  }
+
+  $('staff').addEventListener('change', () => {
+    const val = $('staff').value.trim();
+    try { localStorage.setItem('staff', val); } catch (e) {}
+    if (val) loadAppts();
+  });
+
   try {
     await loadInit();
     $('cnt').textContent = clients.length + ' clienți încărcați din tabel';
