@@ -1,1 +1,152 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f2f2f7">
+<title>Soluționare clienți - Personal</title>
+<style>
+:root{--bg:#f2f2f7;--card:rgba(255,255,255,.72);--tx:#111;--tx2:#6e6e73;--ln:rgba(60,60,67,.14);--ac:#0a84ff;--ok:#30d158;--rd:#ff453a;--fld:rgba(118,118,128,.12)}
+@media(prefers-color-scheme:dark){:root{--bg:#000;--card:rgba(44,44,46,.72);--tx:#fff;--tx2:#98989f;--ln:rgba(84,84,88,.5);--fld:rgba(118,118,128,.24)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 -apple-system,"SF Pro Text","Vazirmatn",Tahoma,sans-serif;padding:env(safe-area-inset-top) 0 calc(110px + env(safe-area-inset-bottom))}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 40% at 90% 0,rgba(10,132,255,.22),transparent),radial-gradient(50% 35% at 0 20%,rgba(191,90,242,.16),transparent)}
+.wrap{max-width:620px;margin:auto;padding:0 16px}
+h1{font-size:34px;font-weight:800;margin:26px 4px 4px;letter-spacing:-.5px}
+.sub{color:var(--tx2);margin:0 4px 18px;font-size:15px}
+.card{background:var(--card);backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%);border:.5px solid var(--ln);border-radius:26px;padding:6px 16px;margin-bottom:16px;box-shadow:0 8px 30px rgba(0,0,0,.06)}
+.row{padding:10px 0;border-bottom:.5px solid var(--ln)}.row:last-child{border:0}
+label{display:block;font-size:13px;color:var(--tx2);margin-bottom:5px;font-weight:600}
+input,select,textarea{width:100%;border:0;background:var(--fld);color:var(--tx);border-radius:14px;padding:12px 14px;font:inherit;outline:none}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 2px var(--ac)}
+.item{background:var(--fld);border-radius:18px;padding:12px;margin:10px 0;position:relative}
+.item input{background:var(--card);margin-bottom:8px}.item .g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.item .g input{margin:0}
+.item .x{position:absolute;right:10px;top:8px;border:0;background:none;color:var(--rd);font-size:20px}
+.btn{width:100%;border:0;border-radius:18px;padding:15px;font:inherit;font-weight:700;background:var(--ac);color:#fff;margin:6px 0 16px;box-shadow:0 6px 18px rgba(10,132,255,.35)}
+.btn.s{background:var(--fld);color:var(--ac);box-shadow:none;padding:11px;margin:4px 0}
+.btn:disabled{opacity:.5}
+.tabs{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:4px;padding:6px;background:var(--card);backdrop-filter:blur(30px) saturate(200%);-webkit-backdrop-filter:blur(30px) saturate(200%);border:.5px solid var(--ln);border-radius:999px;box-shadow:0 10px 40px rgba(0,0,0,.18);z-index:9}
+.tabs button{border:0;background:none;color:var(--tx2);font:inherit;font-weight:700;font-size:14px;padding:11px 22px;border-radius:999px}
+.tabs button.on{background:var(--ac);color:#fff}
+.ap{padding:12px 0;border-bottom:.5px solid var(--ln)}.ap:last-child{border:0}.ap b{font-size:17px}.ap small{color:var(--tx2);display:block}
+.toast{position:fixed;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translate(-50%,-150%);transition:.35s;background:var(--card);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);border:.5px solid var(--ln);padding:12px 22px;border-radius:999px;font-weight:700;z-index:20;box-shadow:0 8px 30px rgba(0,0,0,.2)}
+.toast.show{transform:translate(-50%,0)}.empty{color:var(--tx2);text-align:center;padding:26px 0}
+.chip{display:inline-block;background:rgba(10,132,255,.14);color:var(--ac);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
+
+button,.cl .h{cursor:pointer}.btn:hover{filter:brightness(1.08)}.btn:active,.tabs button:active{transform:scale(.97)}
+.tabs button{transition:.2s}.tabs button:not(.on):hover{background:var(--fld)}
+@media(min-width:900px){
+ body{padding:84px 0 40px;font-size:15.5px}
+ .wrap{max-width:1040px;padding:0 28px}
+ h1{font-size:40px}
+ .tabs{top:18px;bottom:auto}
+ .tabs button{padding:10px 26px}
+ .btn{max-width:360px}
+ .btn.s{max-width:none}
+}
+@media(max-width:380px){h1{font-size:30px}.tabs button{padding:10px 14px;font-size:13px}}
+@media(min-width:900px){
+ #p1{display:grid;grid-template-columns:1fr 1fr;gap:0 22px;align-items:start}
+ #p1>:nth-child(1){grid-column:1;grid-row:1}
+ #p1>:nth-child(2){grid-column:2;grid-row:1;align-self:end}
+ #p1>:nth-child(3){grid-column:2;grid-row:2}
+ #p1>:nth-child(4){grid-column:1;grid-row:2}
+ #p1>:nth-child(5){grid-column:1/-1;grid-row:3;justify-self:center;width:360px}
+ #p2{max-width:720px;margin:auto}
+}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+<div class="wrap">
+ <h1 id="ttl">Raport vizită</h1>
+ <p class="sub" id="sub">Raport de întâlnire cu clientul</p>
+
+ <section id="p1">
+  <div class="card">
+   <div class="row"><label>Data întâlnirii</label><input type="date" id="date"></div>
+   <div class="row"><label>Persoana care a făcut vizita</label><select id="staff"></select></div>
+   <div class="row"><label>Client (firmă)</label><input id="client" list="cl" placeholder="Caută și alege firma..." autocomplete="off"><datalist id="cl"></datalist></div>
+   <div class="row"><label>Adresa la care ați mers</label><input id="address" placeholder="Adresă"></div>
+  </div>
+
+  <div class="sub" style="margin-bottom:6px">Date despre vânzările clientului</div>
+  <div class="card" style="padding:12px 16px"><div id="items"></div><button class="btn s" onclick="addItem()">＋ Adaugă produs</button></div>
+
+  <div class="card">
+   <div class="row"><label>Observații din întâlnire</label><textarea id="notes"></textarea></div>
+   <div class="row"><label>Concluzii după întâlnire</label><textarea id="conclusion"></textarea></div>
+   <div class="row"><label>Ce sarcini trebuie să îndeplinim?</label><textarea id="tasks"></textarea></div>
+  </div>
+  <button class="btn" id="save" onclick="save()">Salvează raportul</button>
+ </section>
+
+ <section id="p2" hidden>
+  <div class="card" id="appts"></div>
+  <button class="btn s" onclick="loadAppts()">Actualizează</button>
+ </section>
+</div>
+
+<nav class="tabs"><button class="on" id="t1" onclick="tab(1)">Raport</button><button id="t2" onclick="tab(2)">Programările mele</button></nav>
+
+<script>
+// ===== Puneți aici adresa Web App =====
+const API = 'PASTE_WEB_APP_URL_HERE';
+let apptId = '';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function api(action, extra = {}) {
+  const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action, ...extra }) });
+  const j = await r.json(); if (j.error) throw new Error(j.error); return j;
+}
+function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2600); }
+function tab(n) { $('p1').hidden = n != 1; $('p2').hidden = n != 2; $('t1').classList.toggle('on', n == 1); $('t2').classList.toggle('on', n == 2); if (n == 2) loadAppts(); }
+function addItem(v = {}) {
+  const d = document.createElement('div'); d.className = 'item';
+  d.innerHTML = `<button class="x" onclick="this.parentNode.remove()">×</button>
+   <input class="pr" placeholder="Nume produs" value="${esc(v.product)}">
+   <div class="g"><input class="qt" type="number" inputmode="decimal" placeholder="Vânzare zilnică (kg)"><input class="pc" type="number" inputmode="decimal" placeholder="Preț de vânzare"></div>
+   <input class="sp" style="margin-top:8px;margin-bottom:0" placeholder="De la cine cumpără?">`;
+  $('items').appendChild(d);
+}
+function getItems() {
+  return [...document.querySelectorAll('.item')].map(e => ({ product: e.querySelector('.pr').value.trim(), qty: e.querySelector('.qt').value, price: e.querySelector('.pc').value, supplier: e.querySelector('.sp').value.trim() })).filter(i => i.product || i.qty || i.price || i.supplier);
+}
+async function save() {
+  const d = { date: $('date').value, staff: $('staff').value, client: $('client').value.trim(), address: $('address').value.trim(), items: getItems(), notes: $('notes').value, conclusion: $('conclusion').value, tasks: $('tasks').value, apptId };
+  if (!d.client || !d.date || !d.staff) return toast('Completați data, persoana și clientul');
+  $('save').disabled = true;
+  try {
+    await api('addVisit', { data: d });
+    toast('✓ Salvat');
+    ['client', 'address', 'notes', 'conclusion', 'tasks'].forEach(k => $(k).value = ''); $('items').innerHTML = ''; addItem(); apptId = '';
+    $('sub').textContent = 'Raport de întâlnire cu clientul';
+  } catch (e) { toast('Eroare: ' + e.message); }
+  $('save').disabled = false;
+}
+async function loadAppts() {
+  const s = $('staff').value, box = $('appts');
+  if (!s) { box.innerHTML = '<div class="empty">Alegeți mai întâi numele dvs.</div>'; return; }
+  box.innerHTML = '<div class="empty">Se încarcă…</div>';
+  try {
+    const { appts } = await api('myAppts', { staff: s });
+    appts.sort((a, b) => a.date.localeCompare(b.date));
+    box.innerHTML = appts.length ? appts.map(a => `<div class="ap"><b>${esc(a.client)}</b> <span class="chip">${esc(a.date)}</span><small>${esc(a.note)}</small><button class="btn s" onclick='start(${JSON.stringify(a).replace(/'/g, "&#39;")})'>Începe raportul</button></div>`).join('') : '<div class="empty">Nu aveți programări deschise 🎉</div>';
+  } catch (e) { box.innerHTML = '<div class="empty">' + esc(e.message) + '</div>'; }
+}
+function start(a) { apptId = a.id; $('client').value = a.client; $('date').value = a.date; $('sub').textContent = 'Raport programare: ' + a.client; tab(1); }
+(async () => {
+  $('date').value = new Date().toISOString().slice(0, 10); addItem();
+  $('staff').onchange = () => { try { localStorage.setItem('staff', $('staff').value) } catch (e) { } };
+  try {
+    const { clients, staff } = await api('init');
+    $('cl').innerHTML = clients.map(c => `<option value="${esc(c)}">`).join('');
+    $('staff').innerHTML = '<option value="">Alegeți…</option>' + staff.map(s => `<option>${esc(s)}</option>`).join('');
+    try { $('staff').value = localStorage.getItem('staff') || '' } catch (e) { }
+  } catch (e) { toast('Eroare de conexiune: ' + e.message); }
+})();
+</script>
+</body>
+</html>
 
