@@ -76,7 +76,7 @@ table{width:100%;border-collapse:collapse;font-size:13px;margin:4px 0}td,th{padd
 </div>
 <nav class="tabs"><button class="on" id="t1" onclick="tab(1)">Întâlniri</button><button id="t2" onclick="tab(2)">Programează</button><button id="t3" onclick="tab(3)">Programări</button></nav>
 <script>
-const API = 'PASTE_WEB_APP_URL_HERE';   // <<< puneți aici adresa Web App (se termină cu /exec)
+const API = 'https://script.google.com/macros/s/AKfycby-gGzi420Bs_3AgTybRswLtZTTqGzN4wpJ71bt1aw3spme79xs2y2-0Oayw0-tJ4ikXQ/exec';   // <<< puneți aici adresa Web App (se termină cu /exec)
 let clients = [], PASS = '';
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
