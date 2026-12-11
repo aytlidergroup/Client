@@ -66,8 +66,8 @@ button,.cl .h{cursor:pointer}.btn:hover{filter:brightness(1.08)}.btn:active,.tab
  <section id="p1">
   <div class="card">
    <div class="row"><label>Data întâlnirii</label><input type="date" id="date"></div>
-   <div class="row"><label>Persoana care a făcut vizita</label><select id="staff"></select></div>
-   <div class="row"><label>Client (firmă)</label><input id="client" list="cl" placeholder="Caută și alege firma..." autocomplete="off"><datalist id="cl"></datalist></div>
+   <div class="row"><label>Persoana care a făcut vizita</label><input id="staff" placeholder="Scrieți numele dvs." autocomplete="name"></div>
+   <div class="row"><label>Client (firmă)</label><input id="client" list="cl" placeholder="Caută și alege firma..." autocomplete="off" oninput="chk()"><datalist id="cl"></datalist><button class="btn s" id="addc" hidden onclick="addClient()"></button></div>
    <div class="row"><label>Adresa la care ați mers</label><input id="address" placeholder="Adresă"></div>
   </div>
 
@@ -92,13 +92,23 @@ button,.cl .h{cursor:pointer}.btn:hover{filter:brightness(1.08)}.btn:active,.tab
 
 <script>
 // ===== Puneți aici adresa Web App =====
-const API = 'https://script.google.com/macros/s/AKfycbzB-9iMUhlJaJwrc0WMjHTxSezQLmSSX95cxYhkK3mW2N0mFW-bUke_hFCEUFq1dPvg/exec';
+let clients = [];
+const API = 'PASTE_WEB_APP_URL_HERE';
 let apptId = '';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 async function api(action, extra = {}) {
   const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action, ...extra }) });
   const j = await r.json(); if (j.error) throw new Error(j.error); return j;
+}
+function chk() {
+  const v = $('client').value.trim(), b = $('addc');
+  const ex = clients.some(c => c.toLowerCase() === v.toLowerCase());
+  b.hidden = !v || ex; b.textContent = '＋ Adaugă «' + v + '» în lista de clienți';
+}
+async function addClient() {
+  const v = $('client').value.trim(); if (!v) return;
+  try { await api('addClient', { name: v }); clients.push(v); $('cl').innerHTML += `<option value="${esc(v)}">`; chk(); toast('✓ Client adăugat'); } catch (e) { toast('Eroare: ' + e.message); }
 }
 function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2600); }
 function tab(n) { $('p1').hidden = n != 1; $('p2').hidden = n != 2; $('t1').classList.toggle('on', n == 1); $('t2').classList.toggle('on', n == 2); if (n == 2) loadAppts(); }
@@ -115,7 +125,8 @@ function getItems() {
 }
 async function save() {
   const d = { date: $('date').value, staff: $('staff').value, client: $('client').value.trim(), address: $('address').value.trim(), items: getItems(), notes: $('notes').value, conclusion: $('conclusion').value, tasks: $('tasks').value, apptId };
-  if (!d.client || !d.date || !d.staff) return toast('Completați data, persoana și clientul');
+  if (!d.client || !d.date || !d.staff) return toast('Completați data, numele dvs. și clientul');
+  if (!clients.some(c => c.toLowerCase() === d.client.toLowerCase())) return toast('Clientul nu e în listă - apăsați „Adaugă”');
   $('save').disabled = true;
   try {
     await api('addVisit', { data: d });
@@ -138,15 +149,13 @@ async function loadAppts() {
 function start(a) { apptId = a.id; $('client').value = a.client; $('date').value = a.date; $('sub').textContent = 'Raport programare: ' + a.client; tab(1); }
 (async () => {
   $('date').value = new Date().toISOString().slice(0, 10); addItem();
-  $('staff').onchange = () => { try { localStorage.setItem('staff', $('staff').value) } catch (e) { } };
+  $('staff').oninput = () => { try { localStorage.setItem('staff', $('staff').value) } catch (e) { } };
+  try { $('staff').value = localStorage.getItem('staff') || '' } catch (e) { }
   try {
-    const { clients, staff } = await api('init');
+    clients = (await api('init')).clients;
     $('cl').innerHTML = clients.map(c => `<option value="${esc(c)}">`).join('');
-    $('staff').innerHTML = '<option value="">Alegeți…</option>' + staff.map(s => `<option>${esc(s)}</option>`).join('');
-    try { $('staff').value = localStorage.getItem('staff') || '' } catch (e) { }
   } catch (e) { toast('Eroare de conexiune: ' + e.message); }
 })();
 </script>
 </body>
 </html>
-
